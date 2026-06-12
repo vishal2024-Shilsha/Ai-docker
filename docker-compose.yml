@@ -1,0 +1,91 @@
+# services:
+
+#   postgres:
+#     image: postgres:16
+#     container_name: todo-postgres
+
+#     environment:
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: password
+#       POSTGRES_DB: tododb
+
+#     ports:
+#       - "5433:5432"
+
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
+#   backend:
+#     build:
+#       context: ./backend
+
+#     container_name: todo-backend
+
+#     ports:
+#       - "5000:5000"
+
+#     environment:
+#       DATABASE_URL: postgresql://postgres:password@postgres:5432/tododb
+
+#     depends_on:
+#       - postgres
+
+#   frontend:
+#     build:
+#       context: ./frontend
+
+#     container_name: todo-frontend
+
+#     ports:
+#       - "5173:5173"
+
+#     depends_on:
+#       - backend
+
+# volumes:
+#   postgres_data:
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: todo-postgres
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tododb
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    image: vishalsingh235/ai-backend:v1
+
+    container_name: todo-backend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/tododb
+
+    depends_on:
+      - postgres
+
+  frontend:
+    image: vishalsingh235/ai-frontend:v1
+
+    container_name: todo-frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
